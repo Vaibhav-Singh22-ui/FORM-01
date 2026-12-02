@@ -6,7 +6,7 @@ export function About() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="border-t border-[#E5E2DC] bg-[#F7F6F2] py-20 sm:py-24 lg:py-28"
+      className="border-t border-[#E5E2DC] bg-[#F7F6F2] py-16 sm:py-22 lg:py-26"
     >
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 rounded-3xl border border-[#E5E2DC] bg-white p-6 sm:p-10 lg:grid-cols-12 lg:gap-12 lg:p-14">
@@ -21,14 +21,17 @@ export function About() {
               <span>{siteConfig.studioTypeNote}</span>
             </div>
             <p className="mt-5 max-w-[54ch] text-base leading-[1.7] text-[#66645F] sm:text-[17px]">
-              {siteConfig.about.body}
+              {siteConfig.about.intro}
+            </p>
+            <p className="mt-4 max-w-[54ch] text-sm leading-[1.7] text-[#66645F]">
+              {siteConfig.about.background}
             </p>
           </div>
 
           <div className="flex flex-col justify-center gap-4 lg:col-span-6">
-            {siteConfig.about.pillars.map((pillar, idx) => (
+            {siteConfig.about.values.slice(0, 3).map((value, idx) => (
               <div
-                key={pillar.title}
+                key={value.title}
                 className="rounded-2xl border border-[#E5E2DC] bg-[#FDFCF9] p-5"
               >
                 <div className="flex items-baseline gap-3">
@@ -36,11 +39,11 @@ export function About() {
                     0{idx + 1}
                   </span>
                   <h3 className="font-[family-name:var(--font-space-grotesk)] text-lg font-semibold text-[#171717]">
-                    {pillar.title}
+                    {value.title}
                   </h3>
                 </div>
                 <p className="mt-1.5 pl-6 text-sm leading-relaxed text-[#66645F]">
-                  {pillar.detail}
+                  {value.description}
                 </p>
               </div>
             ))}

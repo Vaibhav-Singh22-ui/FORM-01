@@ -1,4 +1,5 @@
-import { ArrowUp } from "lucide-react";
+import { ArrowUp, Mail, MessageSquare, Phone } from "lucide-react";
+import Link from "next/link";
 import { siteConfig } from "@/data/site";
 import { BrandMark } from "./Navbar";
 
@@ -8,13 +9,16 @@ export function Footer() {
   return (
     <footer className="border-t border-[#E5E2DC] bg-[#F7F6F2] pt-14 pb-10">
       <div className="mx-auto max-w-[1240px] px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-10 pb-12 md:grid-cols-12">
+        <div className="grid gap-10 pb-12 sm:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
-          <div className="md:col-span-5">
-            <a href="#top" className="inline-flex items-center">
+          <div className="sm:col-span-2 lg:col-span-5">
+            <Link href="/" className="inline-flex min-h-[44px] items-center">
               <BrandMark />
-            </a>
-            <p className="mt-4 max-w-[36ch] text-sm leading-relaxed text-[#66645F]">
+            </Link>
+            <p className="mt-3 text-sm font-medium text-[#171717]">
+              {siteConfig.tagline}
+            </p>
+            <p className="mt-2 max-w-[38ch] text-sm leading-relaxed text-[#66645F]">
               {siteConfig.shortPositioning}
             </p>
             <p className="mt-3 text-xs font-medium text-[#66645F]">
@@ -22,77 +26,90 @@ export function Footer() {
             </p>
           </div>
 
-          {/* Navigation Column */}
-          <div className="md:col-span-3">
+          {/* Studio Links */}
+          <div className="lg:col-span-2">
             <p className="text-xs font-semibold tracking-[0.14em] text-[#171717] uppercase">
-              Navigation
+              Studio
             </p>
-            <ul className="mt-4 grid grid-cols-2 gap-y-2.5 gap-x-4 text-sm">
-              {siteConfig.footerLinks.map((link) => (
+            <ul className="mt-4 space-y-2 text-sm">
+              {siteConfig.footerColumns.studio.map((link) => (
                 <li key={link.href}>
-                  <a
+                  <Link
                     href={link.href}
                     className="inline-flex min-h-[36px] items-center text-[#66645F] transition-colors hover:text-[#FB4616]"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Contact & Social Placeholders Column */}
-          <div className="md:col-span-4">
+          {/* Details Links */}
+          <div className="lg:col-span-2">
             <p className="text-xs font-semibold tracking-[0.14em] text-[#171717] uppercase">
-              Connect
+              Working Together
             </p>
-            <div className="mt-4 space-y-2.5 text-sm">
-              <div>
+            <ul className="mt-4 space-y-2 text-sm">
+              {siteConfig.footerColumns.details.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="inline-flex min-h-[36px] items-center text-[#66645F] transition-colors hover:text-[#FB4616]"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Direct Founder Contact */}
+          <div className="lg:col-span-3">
+            <p className="text-xs font-semibold tracking-[0.14em] text-[#171717] uppercase">
+              Direct Contact
+            </p>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              <li>
                 <a
                   href={`mailto:${siteConfig.contact.email}`}
-                  className="font-medium text-[#171717] underline decoration-[#E5E2DC] underline-offset-4 transition-colors hover:text-[#FB4616] hover:decoration-[#FB4616]"
+                  className="inline-flex min-h-[36px] items-center gap-2 font-medium text-[#171717] transition-colors hover:text-[#FB4616] break-all"
                 >
-                  {siteConfig.contact.email}
+                  <Mail className="h-4 w-4 shrink-0 text-[#FB4616]" aria-hidden="true" />
+                  <span>{siteConfig.contact.email}</span>
                 </a>
-                {siteConfig.contact.isPlaceholder ? (
-                  <span className="ml-2 text-xs text-[#66645F]">
-                    (placeholder)
-                  </span>
-                ) : null}
-              </div>
-
-              <div className="flex flex-wrap gap-2 pt-2">
-                {siteConfig.socials.map((social) =>
-                  social.href ? (
-                    <a
-                      key={social.label}
-                      href={social.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex min-h-[36px] items-center rounded-full border border-[#E5E2DC] bg-white px-3.5 py-1 text-xs font-medium text-[#171717] transition-colors hover:border-[#171717]"
-                    >
-                      {social.label}
-                    </a>
-                  ) : (
-                    <span
-                      key={social.label}
-                      title={social.placeholderNote}
-                      className="inline-flex min-h-[36px] items-center rounded-full border border-dashed border-[#E5E2DC] px-3.5 py-1 text-xs text-[#66645F]"
-                    >
-                      {social.label} (add link)
-                    </span>
-                  )
-                )}
-              </div>
-            </div>
+              </li>
+              <li>
+                <a
+                  href={siteConfig.contact.phoneHref}
+                  className="inline-flex min-h-[36px] items-center gap-2 font-medium text-[#171717] transition-colors hover:text-[#FB4616]"
+                >
+                  <Phone className="h-4 w-4 shrink-0 text-[#183D32]" aria-hidden="true" />
+                  <span>{siteConfig.contact.phoneDisplay}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={siteConfig.contact.whatsappHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-[36px] items-center gap-2 font-medium text-[#171717] transition-colors hover:text-[#FB4616]"
+                >
+                  <MessageSquare
+                    className="h-4 w-4 shrink-0 text-[#183D32]"
+                    aria-hidden="true"
+                  />
+                  <span>Message on WhatsApp</span>
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
 
         {/* Bottom Copyright & Back to Top */}
         <div className="flex flex-col items-start justify-between gap-4 border-t border-[#E5E2DC] pt-6 text-xs text-[#66645F] sm:flex-row sm:items-center">
           <p>
-            © {currentYear} {siteConfig.brandName}. Built cleanly with clarity in
-            mind.
+            © {currentYear} {siteConfig.brandName} · {siteConfig.positioning}
           </p>
 
           <a

@@ -69,11 +69,11 @@ export default function OpenGraphImage() {
             style={{
               display: "flex",
               flexWrap: "wrap",
-              fontSize: "64px",
+              fontSize: "62px",
               fontWeight: 700,
               lineHeight: 1.06,
               letterSpacing: "-0.03em",
-              maxWidth: "960px",
+              maxWidth: "980px",
               gap: "14px",
             }}
           >
@@ -81,30 +81,30 @@ export default function OpenGraphImage() {
             <span style={{ color: "#FB4616" }}>do more</span>
             <span>than look good.</span>
           </div>
-          <div style={{ fontSize: "26px", color: "#66645F", maxWidth: "840px" }}>
-            {siteConfig.shortPositioning}
+          <div style={{ fontSize: "26px", color: "#66645F", maxWidth: "860px" }}>
+            {siteConfig.coreMessage}
           </div>
         </div>
 
         <div
           style={{
             display: "flex",
-            gap: "24px",
+            gap: "20px",
             borderTop: "2px solid #E5E2DC",
             paddingTop: "24px",
-            fontSize: "18px",
+            fontSize: "17px",
             fontWeight: 600,
-            letterSpacing: "0.12em",
+            letterSpacing: "0.1em",
             color: "#171717",
           }}
         >
           <span>STRATEGY</span>
           <span style={{ color: "#FB4616" }}>/</span>
-          <span>UI &amp; UX DESIGN</span>
+          <span>UI/UX DESIGN</span>
           <span style={{ color: "#FB4616" }}>/</span>
           <span>WEB DEVELOPMENT</span>
           <span style={{ color: "#FB4616" }}>/</span>
-          <span>RESPONSIVE BUILDS</span>
+          <span>INTERACTIVE APPS</span>
         </div>
       </div>
     ),

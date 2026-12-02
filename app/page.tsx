@@ -1,6 +1,6 @@
-import { About } from "@/components/About";
+import type { Metadata } from "next";
 import { CapabilityStrip } from "@/components/CapabilityStrip";
-import { Contact } from "@/components/Contact";
+import { CTASection } from "@/components/CTASection";
 import { FAQ } from "@/components/FAQ";
 import { Footer } from "@/components/Footer";
 import { Hero } from "@/components/Hero";
@@ -9,6 +9,16 @@ import { Pricing } from "@/components/Pricing";
 import { Process } from "@/components/Process";
 import { SelectedWork } from "@/components/SelectedWork";
 import { Services } from "@/components/Services";
+import { WhyForm01 } from "@/components/WhyForm01";
+import { siteConfig } from "@/data/site";
+
+export const metadata: Metadata = {
+  title: siteConfig.seo.defaultTitle,
+  description: siteConfig.seo.defaultDescription,
+  alternates: {
+    canonical: "/",
+  },
+};
 
 export default function HomePage() {
   return (
@@ -19,11 +29,11 @@ export default function HomePage() {
         <CapabilityStrip />
         <SelectedWork />
         <Services />
+        <WhyForm01 />
         <Process />
         <Pricing />
-        <About />
         <FAQ />
-        <Contact />
+        <CTASection />
       </main>
       <Footer />
     </>

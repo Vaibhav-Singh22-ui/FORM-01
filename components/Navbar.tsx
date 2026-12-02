@@ -1,8 +1,11 @@
 "use client";
 
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { siteConfig } from "@/data/site";
+import { MobileNavigation } from "./MobileNavigation";
 
 export function BrandMark() {
   const parts = siteConfig.brandName.split("/");
@@ -30,8 +33,8 @@ export function BrandMark() {
 }
 
 export function Navbar() {
-  const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const onScroll = () => {
@@ -42,110 +45,62 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setMobileOpen(false);
-      }
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  const isActive = (href: string) => {
+    if (href === "/") return pathname === "/";
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
 
   return (
     <header
       className={`sticky top-0 z-40 w-full transition-colors duration-200 ${
-        scrolled || mobileOpen
+        scrolled
           ? "border-b border-[#E5E2DC] bg-[#F7F6F2]/95 backdrop-blur-sm"
-          : "border-b border-transparent bg-[#F7F6F2]"
+          : "border-b border-[#E5E2DC]/60 bg-[#F7F6F2]"
       }`}
     >
-      <div className="mx-auto flex h-[68px] max-w-[1240px] items-center justify-between px-4 sm:px-6 lg:px-8">
-        <a
-          href="#top"
+      <div className="mx-auto flex h-[68px] max-w-[1240px] items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
+        <Link
+          href="/"
           aria-label={`${siteConfig.brandName} home`}
-          className="inline-flex min-h-[44px] items-center rounded-md pr-2"
-          onClick={() => setMobileOpen(false)}
+          className="inline-flex min-h-[44px] shrink-0 items-center rounded-md pr-2"
         >
           <BrandMark />
-        </a>
+        </Link>
 
         {/* Desktop Navigation */}
-        <nav aria-label="Main navigation" className="hidden items-center gap-8 md:flex">
-          <ul className="flex items-center gap-7">
-            {siteConfig.navLinks.map((item) => (
-              <li key={item.href}>
-                <a
-                  href={item.href}
-                  className="inline-flex min-h-[44px] items-center text-[15px] font-medium text-[#171717]/80 transition-colors hover:text-[#FB4616]"
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
+        <nav aria-label="Main navigation" className="hidden items-center gap-7 md:flex">
+          <ul className="flex items-center gap-6 lg:gap-7">
+            {siteConfig.navLinks.map((item) => {
+              const active = isActive(item.href);
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    className={`inline-flex min-h-[44px] items-center text-[15px] font-medium transition-colors ${
+                      active
+                        ? "text-[#FB4616]"
+                        : "text-[#171717]/80 hover:text-[#FB4616]"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
 
-          <a
-            href="#contact"
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#171717] px-5 py-2.5 text-sm font-medium text-white transition-all duration-200 hover:bg-[#FB4616]"
+          <Link
+            href="/contact"
+            className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full bg-[#171717] px-5 py-2.5 text-sm font-medium text-white transition-all duration-200 hover:bg-[#FB4616]"
           >
-            Let&apos;s talk
+            <span>Let&apos;s Talk</span>
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </a>
+          </Link>
         </nav>
 
-        {/* Mobile Menu Button */}
-        <div className="flex items-center gap-2 md:hidden">
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-navigation-drawer"
-            aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E5E2DC] bg-white text-[#171717] transition-colors hover:border-[#171717]"
-          >
-            {mobileOpen ? (
-              <X className="h-5 w-5" aria-hidden="true" />
-            ) : (
-              <Menu className="h-5 w-5" aria-hidden="true" />
-            )}
-          </button>
-        </div>
+        <MobileNavigation />
       </div>
-
-      {/* Mobile Navigation Drawer */}
-      {mobileOpen ? (
-        <nav
-          id="mobile-navigation-drawer"
-          aria-label="Mobile navigation"
-          className="border-t border-[#E5E2DC] bg-[#F7F6F2] px-4 pt-3 pb-6 sm:px-6 md:hidden"
-        >
-          <ul className="flex flex-col divide-y divide-[#E5E2DC]">
-            {siteConfig.navLinks.map((item) => (
-              <li key={item.href}>
-                <a
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="flex min-h-[48px] items-center justify-between py-2 text-base font-medium text-[#171717] transition-colors hover:text-[#FB4616]"
-                >
-                  <span>{item.label}</span>
-                  <ArrowUpRight className="h-4 w-4 text-[#66645F]" aria-hidden="true" />
-                </a>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-4 pt-2">
-            <a
-              href="#contact"
-              onClick={() => setMobileOpen(false)}
-              className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-[#FB4616] px-5 py-3 text-base font-medium text-white transition-colors hover:bg-[#E03A0E]"
-            >
-              Let&apos;s talk
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </a>
-          </div>
-        </nav>
-      ) : null}
     </header>
   );
 }

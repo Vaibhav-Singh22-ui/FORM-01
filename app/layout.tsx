@@ -11,19 +11,23 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.seo.siteUrl),
-  title: siteConfig.seo.title,
-  description: siteConfig.seo.description,
+  title: {
+    default: siteConfig.seo.defaultTitle,
+    template: siteConfig.seo.titleTemplate,
+  },
+  description: siteConfig.seo.defaultDescription,
   openGraph: {
-    title: siteConfig.seo.title,
-    description: siteConfig.seo.description,
+    title: siteConfig.seo.defaultTitle,
+    description: siteConfig.seo.defaultDescription,
+    url: siteConfig.seo.siteUrl,
     type: "website",
     locale: "en_IN",
     siteName: siteConfig.brandName,
   },
   twitter: {
     card: "summary_large_image",
-    title: siteConfig.seo.title,
-    description: siteConfig.seo.description,
+    title: siteConfig.seo.defaultTitle,
+    description: siteConfig.seo.defaultDescription,
   },
 };
 

@@ -34,7 +34,7 @@ export function SectionHeading({
           </div>
           <h2
             id={headingId}
-            className={`font-[family-name:var(--font-space-grotesk)] text-3xl font-semibold tracking-[-0.03em] leading-[1.08] sm:text-4xl lg:text-[44px] ${
+            className={`heading-section font-[family-name:var(--font-space-grotesk)] font-semibold ${
               dark ? "text-white" : "text-[#171717]"
             }`}
           >
@@ -71,7 +71,7 @@ export function SectionHeading({
       </div>
       <h2
         id={headingId}
-        className={`font-[family-name:var(--font-space-grotesk)] text-3xl font-semibold tracking-[-0.03em] leading-[1.08] sm:text-4xl lg:text-[44px] ${
+        className={`heading-section font-[family-name:var(--font-space-grotesk)] font-semibold ${
           dark ? "text-white" : "text-[#171717]"
         }`}
       >
